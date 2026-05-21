@@ -21209,6 +21209,7 @@ GameObject:
   m_Component:
   - component: {fileID: 684045254}
   - component: {fileID: 684045253}
+  - component: {fileID: 684045255}
   m_Layer: 0
   m_Name: PauseManager
   m_TagString: Untagged
@@ -21230,6 +21231,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pausePanel: {fileID: 927316912}
   settingsPanel: {fileID: 2036387226}
+--- !u!114 &684045255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 684045252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8f4a2b13c5d6e7f8091a2b3c4d5e6f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &684045254
 Transform:
   m_ObjectHideFlags: 0
@@ -29814,6 +29827,7 @@ GameObject:
   - component: {fileID: 2036387227}
   - component: {fileID: 2036387229}
   - component: {fileID: 2036387228}
+  - component: {fileID: 2036387230}
   m_Layer: 5
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -29883,6 +29897,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2036387226}
   m_CullTransparentMesh: 1
+--- !u!114 &2036387230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036387226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9a5b24c3d6e7f8091a2b3c4d5e6f7a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dayNightController: {fileID: 684045255}
 --- !u!1001 &2075451430
 PrefabInstance:
   m_ObjectHideFlags: 0
