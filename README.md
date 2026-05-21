@@ -1,99 +1,101 @@
+# Unity Platformer (AITU)
+
+2D pixel platformer на Unity: исследование подземелья, бой со скелетами, сбор монет, магазин и переключение дня/ночи с подсветкой факелов.
+
+## Скриншот
 
 <img width="1536" height="1024" alt="SCULLY_Transparent" src="https://github.com/user-attachments/assets/fde951e2-72a5-46c2-b973-b266b8b7760b" />
 
-> *The dead don't rest. Neither does he.*
+## Геймплей
 
-**Scully** is a 2D dungeon crawler built in Unity where you play as an animated skeleton warrior on a relentless mission through cursed dungeons. Fight through waves of enemies, dodge deadly traps, unlock hidden rooms, and battle your way to the final boss — all as the rattling, blade-wielding Scully.
+- Перемещение по уровню (WASD / стрелки)
+- Стрельба стрелами в сторону последнего движения
+- Враги, спавнящиеся на карте
+- Сбор монет и покупка улучшения у NPC (открывает телепорт по лестнице)
+- Пауза и меню настроек
+- Режимы **Day** / **Night** в настройках (сохраняются между запусками)
 
----
+### День и ночь
 
-## Gameplay Overview
+| Режим | Описание |
+|--------|----------|
+| **Day** | Светлое небо, обычная подсветка уровня |
+| **Night** | Тёмное небо, приглушённый фон, **оранжевый пол**, свечение у факелов на стенах и свечей на платформах |
 
-You control **Scully**, a 2D animated skeleton brought back from the dead with one purpose: fight his way through the dungeon and destroy whatever lies at the end.
+Переключение: `Escape` → **Settings** → кнопки **Day** / **Night**.
 
--  **Kill mobs** — Encounter a variety of enemies that grow stronger as you progress deeper
--  **Avoid traps** — Navigate spike pits, swinging blades, pressure plates, and more
--  **Unlock new rooms** — Discover keys, levers, and secrets that open the path forward
--  **Defeat the Final Boss** — Survive long enough and face the ultimate challenge waiting at the dungeon's end
+## Управление
 
----
+| Действие | Клавиша |
+|----------|---------|
+| Движение | `W` `A` `S` `D` или стрелки |
+| Выстрел | `Space` |
+| Взаимодействие (магазин) | `E` |
+| Пауза | `Escape` |
 
-## Features
+## Сцены
 
--  Fluid 2D skeleton character animation with a unique, expressive style
--  Procedurally influenced dungeon layouts with hand-crafted room encounters
--  Melee combat system with attack combos and dodge mechanics
--  Variety of enemy mobs, each with unique behavior patterns
--  Atmospheric pixel art visuals with dynamic lighting
--  Immersive dungeon soundtrack and sound effects
--  Save system with checkpoint rooms
+| Сцена | Путь |
+|--------|------|
+| Главное меню | `Assets/Scenes/Main Menu.unity` |
+| Игра | `Assets/Scenes/Game Scene.unity` |
 
----
+## Основные скрипты
 
-## Built With
+| Скрипт | Назначение |
+|--------|------------|
+| `PlayerController` | Движение и стрельба |
+| `PlayerHealth` | Здоровье игрока |
+| `Enemy` / `EnemySpawner` | Враги |
+| `Coin` / `CoinManager` | Монеты и UI |
+| `ShopNPC` / `LadderTeleport` | Магазин и лестница |
+| `PauseMenu` | Пауза и настройки |
+| `DayNightController` | День / ночь, цвет пола |
+| `DayNightSettingsUI` | Кнопки Day / Night в UI |
+| `TorchLightManager` / `TorchNightGlow` | Свечение факелов и свечей ночью |
+| `VictoryManager` | Победа / возврат в меню |
+| `MainMenu` | Старт и выход |
 
-- **Engine**: [Unity](https://unity.com/) (version 2021.3)
-- **Language**: C#
-- **Art Style**: 2D Pixel Art
-- **Physics**: Unity 2D Physics
+## Стек
 
----
+- **Unity** `6000.3.12f1` (Unity 6)
+- **C#**
+- **2D** Tilemap, Sprite, Physics2D
+- **TextMesh Pro** для UI
 
-## Getting Started
+## Запуск проекта
 
-### Prerequisites
+### Требования
 
-- Unity Editor **2021.3 LTS** or newer
-- Git (to clone the repository)
+- [Unity Hub](https://unity.com/download) с редактором **6000.3.x** (или совместимой версией Unity 6)
+- Git
 
-### Installation
+### Установка
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/nikit4s/UnityGame
-   ```
+```bash
+git clone https://github.com/bekhop2006/Unity_platformer_aitu.git
+cd Unity_platformer_aitu
+```
 
-2. **Open in Unity**
-   - Launch **Unity Hub**
-   - Click **Open** → navigate to the cloned folder
-   - Select the project and open it
+1. Открой папку проекта через **Unity Hub** → **Open**.
+2. Дождись импорта ассетов.
+3. Открой `Assets/Scenes/Main Menu.unity` и нажми **Play**.
 
-3. **Load the main scene**
-   - In the Project window, navigate to `Assets/Scenes/`
-   - Open `MainMenu.unity` to start playing
+## Структура проекта
 
-4. **Press Play** ▶️
+```
+Assets/
+├── Scenes/           # Main Menu, Game Scene
+├── Scripts/          # Игровая логика
+├── Animations/
+├── Tilepallet/       # Тайлсеты уровня
+└── Downloaded/       # Pixel art ассеты (dungeon, torches, UI)
+```
 
----
+## Авторы
 
-## Controls
-
-| Action        | Key / Button         |
-|---------------|----------------------|
-| Move          | `WASD` / Arrow Keys  |
-| Attack        | `Left Click`         |
-| Dodge / Roll  | `Space`              |
-| Interact      | `E`                  |
-| Pause         | `Escape`             |
-
----
-
-## 🗺️ Roadmap
-
-- [x] Core player movement and animation
-- [x] Basic melee combat
-- [x] First dungeon level
-- [ ] Multiple enemy types
-- [ ] Trap variety and puzzle rooms
-- [ ] Boss encounter(s)
-- [ ] Sound design and music
-- [ ] Main menu and UI polish
-- [ ] Gamepad support
-
----
-
-## Authors
-
-Made by **Nikitas Savva & Demetris Nearchou**
+**Нариман Қайдар** и **Нұрбақыт Абдықасым**
 
 ---
+
+Основано на pixel dungeon assets и доработано под курс / проект AITU.
